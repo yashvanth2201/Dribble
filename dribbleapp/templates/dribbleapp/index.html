@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dribbble - Discover Creative Work</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #ffffff;
+            color: #222;
+        }
+
+        /* Navigation Bar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 6%;
+            background: white;
+            gap: 20px;
+        }
+
+        .logo {
+            color: #ea4c89;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: #ea4c89;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .signin, .signup {
+            padding: 11px 18px;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .signin {
+            background: white;
+        }
+
+        .signup {
+            background: #ea4c89;
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 85px 20px 65px;
+            background: #fff4f8;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            max-width: 800px;
+            margin: auto;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            margin: 20px 0 30px;
+            color: #666;
+            font-size: 17px;
+        }
+
+        .search-box {
+            display: flex;
+            max-width: 550px;
+            margin: auto;
+            background: white;
+            padding: 8px;
+            border-radius: 35px;
+            box-shadow: 0 4px 20px #00000012;
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 12px 18px;
+            font-size: 15px;
+            min-width: 0;
+        }
+
+        .search-box button {
+            background: #ea4c89;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 13px 25px;
+            cursor: pointer;
+        }
+
+        /* Design Section */
+        .design-section {
+            padding: 55px 6%;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .section-heading h2 {
+            font-size: 28px;
+        }
+
+        .explore {
+            background: #222;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 25px;
+            text-decoration: none;
+        }
+
+        /* Image Grid */
+        .design-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .design-card {
+            overflow: hidden;
+        }
+
+        .design-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 12px;
+            display: block;
+            transition: transform 0.3s;
+        }
+
+        .design-card:hover img {
+            transform: scale(1.04);
+        }
+
+        .design-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 13px 3px;
+            gap: 10px;
+        }
+
+        .designer {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .design-title {
+            font-size: 12px;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        .likes {
+            color: #555;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        /* Join Section */
+        .join-section {
+            text-align: center;
+            padding: 75px 20px;
+            background: #fdf0f5;
+        }
+
+        .join-section h2 {
+            font-size: 38px;
+            margin-bottom: 18px;
+        }
+
+        .join-section p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .join-btn {
+            background: #ea4c89;
+            color: white;
+            border: none;
+            padding: 15px 28px;
+            border-radius: 30px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        footer p {
+            margin: 8px;
+            color: #ddd;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .design-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                width: 100%;
+                flex-wrap: wrap;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .design-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .design-card img {
+                height: 230px;
+            }
+
+            .section-heading h2 {
+                font-size: 21px;
+            }
+
+            .join-section h2 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="logo">dribbble</div>
+
+        <div class="nav-links">
+            <a href="#designs">Inspiration</a>
+            <a href="#designs">Find Work</a>
+            <a href="#designs">Learn Design</a>
+            <a href="#join">Go Pro</a>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="signin" onclick="alert('Welcome!')">
+                Sign In
+            </button>
+
+            <button class="signup" onclick="joinDribbble()">
+                Sign Up
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Discover the World's Top Designers</h1>
+
+        <p>
+            Find creative inspiration and explore amazing designs.
+        </p>
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search creative designs..."
+            >
+
+            <button onclick="searchDesigns()">Search</button>
+        </div>
+    </section>
+
+    <!-- Design Gallery -->
+    <section class="design-section" id="designs">
+
+        <div class="section-heading">
+            <h2>Explore Popular Designs</h2>
+
+            <a href="#designs" class="explore">
+                Explore
+            </a>
+        </div>
+
+        <div class="design-grid" id="designGrid">
+
+            {% for design in designs %}
+
+            <div class="design-card">
+
+                <img
+                    src="{{ design.image }}"
+                    alt="{{ design.title }}"
+                >
+
+                <div class="design-info">
+
+                    <div>
+                        <div class="designer">
+                            {{ design.designer }}
+                        </div>
+
+                        <div class="design-title">
+                            {{ design.title }}
+                        </div>
+                    </div>
+
+                    <div class="likes">
+                        ♥ {{ design.likes }}
+                    </div>
+
+                </div>
+            </div>
+
+            {% endfor %}
+
+        </div>
+    </section>
+
+    <!-- Join Section -->
+    <section class="join-section" id="join">
+
+        <h2>Find Your Next Design Inspiration</h2>
+
+        <p>
+            Join the creative community and share your work
+            with the world.
+        </p>
+
+        <button class="join-btn" onclick="joinDribbble()">
+            Join Dribbble
+        </button>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+
+        <h2>Dribbble Clone</h2>
+
+        <p>Developed by: Yashvanth B</p>
+
+        <p>Register Number: 26012368</p>
+
+        <p>© 2026 Dribbble Clone. All Rights Reserved.</p>
+
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+
+        function joinDribbble() {
+            alert("Welcome to Dribbble Clone!");
+        }
+
+        function searchDesigns() {
+
+            let input = document.getElementById("searchInput")
+                .value.toLowerCase();
+
+            let cards = document.querySelectorAll(".design-card");
+
+            cards.forEach(function(card) {
+
+                let text = card.innerText.toLowerCase();
+
+                if (text.includes(input)) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+
+            });
+        }
+
+    </script>
+
+</body>
+</html>
